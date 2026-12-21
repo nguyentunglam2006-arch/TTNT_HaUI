@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xếp lịch thi không trùng ca - DSATUR</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14302b;--mut:#5a706b;--line:#cbd8d4;--acc:#0b6b58;--on:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:25px 16px 50px}h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0;font-weight:800}
+h2{font-size:19px;margin:28px 0 10px}p{margin:6px 0;color:var(--mut)}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 11px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}.primary{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+textarea{width:100%;height:190px;font:13px/1.5 Consolas,monospace}.filebox{display:flex;flex-wrap:wrap;gap:12px}
+.filebox label{display:flex;flex-direction:column;gap:5px;font-weight:600}.filebox input{font-weight:400}
+.status{padding:10px 12px;border-radius:7px;background:var(--card);border:1px solid var(--line);margin-top:10px;white-space:pre-wrap}
+.status.error{border-color:#c65b5b;color:#a32e2e}.status.good{border-color:#4a9b73;color:#216b45}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px}.stat b{display:block;font-size:21px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.slot{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px 12px;min-width:0}
+.slot strong{font-size:17px}.slot div{border-top:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}
+.graph-wrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+svg{display:block;width:100%;min-width:520px;max-width:850px;margin:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{position:sticky;top:0;background:var(--card)}
+tr.now{background:#d9eee7}.stepbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stepbar input{flex:1;min-width:180px;padding:0}
+#out[hidden]{display:none}.muted{font-size:12px;color:var(--mut)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1d1a;--card:#172925;--ink:#e4f0ec;--mut:#98b0aa;--line:#2e4741;--acc:#55c7ab;--on:#08201a}.status.good{color:#8dd6a9}.status.error{color:#ff9a9a}.now{background:#24483d}}
+</style>
+</head>
+<body>
+<main>
+<h1>Xếp lịch thi không trùng ca</h1>
+<p>Tô màu đồ thị bằng thuật toán DSATUR. Mỗi môn học là một đỉnh, hai môn có sinh viên đăng ký chung được nối cạnh và mỗi màu tương ứng với một ca thi.</p>
+
+<h2>Dữ liệu đầu vào</h2>
+<div class="panel">
+  <div class="filebox">
+    <label>Chọn dữ liệu sinh viên (.json)<input type="file" id="jsonFile" accept=".json,application/json"></label>
+  </div>
+  <div class="row">
+    <button id="sampleBtn">Nạp dữ liệu mẫu</button>
+    <button class="primary" id="runBtn">Chạy thuật toán Python</button>
+  </div>
+  <p class="muted">Lịch thi được tính trên máy chủ bằng file exam_scheduling_dsatur.py đặt cùng thư mục với server.py.</p>
+  <textarea id="jsonText" spellcheck="false" aria-label="Nội dung JSON" placeholder="Chọn file JSON hoặc nạp dữ liệu mẫu..."></textarea>
+  <div id="status" class="status" role="status">Chưa chạy chương trình.</div>
+</div>
+
+<div id="out" hidden>
+  <h2>Kết quả xếp lịch</h2>
+  <div id="stats" class="stats"></div>
+  <div id="validity" class="status"></div>
+  <div id="slots" class="slots"></div>
+
+  <h2>Đồ thị xung đột và các bước thực hiện DSATUR</h2>
+  <div class="panel">
+    <div class="stepbar">
+      <button id="prevBtn">Bước trước</button>
+      <button id="nextBtn" class="primary">Bước sau</button>
+      <input id="stepRange" type="range" min="0" value="0">
+      <span id="stepCount">0 / 0</span>
+    </div>
+    <p id="stepExplain">Bước 0: chưa có môn nào được xếp.</p>
+    <div class="graph-wrap"><svg id="graph" viewBox="0 0 800 650" role="img" aria-label="Đồ thị xung đột"></svg></div>
+    <div style="overflow:auto;margin-top:12px"><table id="traceTable"></table></div>
+  </div>
+
+  <h2>Lịch thi của sinh viên</h2>
+  <div class="panel">
+    <label for="studentSelect">Chọn mã sinh viên: </label>
+    <select id="studentSelect"></select>
+    <div style="overflow:auto;margin-top:10px"><table id="studentTable"></table></div>
+  </div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const color=s=>`hsl(${(155+(s-1)*137)%360} 58% 43%)`;
+let result=null, jsonData=null;
+
+const SAMPLE={
+ "courses":[
+  {"id":"AI","name":"Trí tuệ nhân tạo"},{"id":"CSDL","name":"Cơ sở dữ liệu"},
+  {"id":"CTDL","name":"Cấu trúc dữ liệu"},{"id":"MMT","name":"Mạng máy tính"},
+  {"id":"HDH","name":"Hệ điều hành"},{"id":"TRR","name":"Toán rời rạc"},
+  {"id":"XSTK","name":"Xác suất thống kê"},{"id":"WEB","name":"Lập trình web"},
+  {"id":"TA","name":"Tiếng Anh"}
+ ],
+ "students":[
+  {"student_id":"SV001","enrolled_courses":["AI","CTDL","TRR","XSTK"]},
+  {"student_id":"SV002","enrolled_courses":["AI","CSDL","WEB"]},
+  {"student_id":"SV003","enrolled_courses":["CSDL","MMT","HDH"]},
+  {"student_id":"SV004","enrolled_courses":["CTDL","HDH","TA"]},
+  {"student_id":"SV005","enrolled_courses":["TRR","WEB","TA"]},
+  {"student_id":"SV006","enrolled_courses":["XSTK","MMT","AI"]},
+  {"student_id":"SV007","enrolled_courses":["CSDL","CTDL","TA"]},
+  {"student_id":"SV008","enrolled_courses":["WEB","HDH","XSTK"]}
+ ]
+};
+
+$("jsonFile").addEventListener("change",async e=>{
+ const f=e.target.files[0]; if(!f)return;
+ try{jsonData=JSON.parse(await f.text());$("jsonText").value=JSON.stringify(jsonData,null,2);setStatus("Đã nạp "+f.name+". Nhấn nút chạy để xếp lịch.");}
+ catch(err){setStatus("File JSON không hợp lệ: "+err.message,true);}
+});
+$("sampleBtn").onclick=()=>{jsonData=SAMPLE;$("jsonText").value=JSON.stringify(SAMPLE,null,2);setStatus("Đã nạp dữ liệu mẫu. Nhấn nút chạy để xếp lịch.");};
+$("runBtn").onclick=runPython;
+function setStatus(message,isError=false,isGood=false){
+ const el=$("status");el.textContent=message;el.className="status"+(isError?" error":isGood?" good":"");
+}
+async function runPython(){
+ try{
+  if(!$("jsonText").value.trim())throw Error("Bạn chưa chọn file JSON hoặc nạp dữ liệu mẫu.");
+  jsonData=JSON.parse($("jsonText").value);
+  $("runBtn").disabled=true;$("runBtn").textContent="Đang chạy Python...";
+  setStatus("Đang gửi dữ liệu JSON đến máy chủ...");
+  const response=await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:jsonData})});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw Error(data.error||"Server không thể chạy thuật toán.");
+  result=data;renderResult(data);
+  setStatus("Đã xếp lịch xong.",false,true);
+ }catch(err){$("out").hidden=true;setStatus(err.message,true);}
+ finally{$("runBtn").disabled=false;$("runBtn").textContent="Chạy thuật toán Python";}
+}
+function renderResult(r){
+ $("out").hidden=false;
+ const s=r.stats;
+ $("stats").innerHTML=[
+  ["Số ca thi",s.slot_count],["Số môn học",s.course_count],["Số sinh viên",s.student_count],
+  ["Cạnh xung đột",s.edge_count],["Thời gian chạy",s.elapsed_ms+" ms"]
+ ].map(([k,v])=>`<div class="stat"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
+ $("validity").className="status "+(r.valid?"good":"error");
+ $("validity").textContent=r.valid?"Lịch thi hợp lệ: không phát hiện môn xung đột cùng ca.":"Lịch thi chưa hợp lệ:\n"+(r.errors||[]).join("\n");
+ $("slots").innerHTML=r.slots.map(x=>`<div class="slot" style="--c:${color(x.slot)}"><strong>Ca ${x.slot}</strong>${x.courses.map(c=>`<div><b>${esc(c.id)}</b>: ${esc(c.name)}</div>`).join("")}</div>`).join("");
+ $("stepRange").max=r.trace.length;$("stepRange").value=r.trace.length;
+ $("studentSelect").innerHTML=r.students.map(x=>`<option value="${esc(x.student_id)}">${esc(x.student_id)}</option>`).join("");
+ $("studentSelect").onchange=renderStudent;
+ renderTrace(r.trace.length);
+ renderStudent();
+}
+function renderTrace(k){
+ const r=result,trace=r.trace,courseIds=r.courses.map(c=>c.id);
+ $("stepRange").value=k;$("stepCount").textContent=`${k} / ${trace.length}`;
+ const current=k?trace[k-1]:null;
+ $("stepExplain").textContent=current
+  ?`Bước ${k}/${trace.length}: chọn môn ${current.course_id} – ${current.course_name}. Độ bão hòa: ${current.saturation}; bậc đỉnh: ${current.degree}; ca đã bị các môn kề sử dụng: ${current.forbidden_slots.join(", ")||"chưa có"}; gán ca ${current.slot}.`
+  :"Bước 0: chưa có môn nào được xếp ca.";
+ drawGraph(k);
+ $("traceTable").innerHTML="<tr><th>Bước</th><th>Môn được chọn</th><th>Độ bão hòa</th><th>Bậc đỉnh</th><th>Ca bị cấm</th><th>Ca được gán</th></tr>"+
+ trace.map((t,i)=>`<tr class="${i===k-1?"now":""}"><td>${i+1}</td><td>${esc(t.course_id)}: ${esc(t.course_name)}</td><td>${t.saturation}</td><td>${t.degree}</td><td>${t.forbidden_slots.join(", ")||"Không có"}</td><td>${t.slot}</td></tr>`).join("");
+}
+function drawGraph(k){
+ const r=result,ids=r.courses.map(c=>c.id),byId=new Map(r.courses.map(c=>[c.id,c]));
+ const placed=new Map(r.trace.slice(0,k).map(t=>[t.course_id,t.slot]));
+ const cx=400,cy=325,rx=340,ry=265;
+ const pos=new Map(ids.map((id,i)=>{const a=2*Math.PI*i/Math.max(ids.length,1)-Math.PI/2;return[id,[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]];}));
+ const current=k?r.trace[k-1].course_id:null;
+ let svg="";
+ for(const [u,v] of r.edges){
+  const a=pos.get(u),b=pos.get(v);if(!a||!b)continue;
+  const hot=u===current||v===current;
+  svg+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${hot?"#0b9b77":"#9aaca6"}" stroke-width="${hot?2.7:1.1}" opacity="${hot?1:.65}"/>`;
+ }
+ for(const id of ids){
+  const [x,y]=pos.get(id),slot=placed.get(id),isCurrent=id===current;
+  const radius=Math.max(13,Math.min(23,350/Math.sqrt(ids.length)));
+  svg+=`<g><title>${esc(id)}: ${esc(byId.get(id).name)}</title><circle cx="${x}" cy="${y}" r="${radius}" fill="${slot?color(slot):"#fff"}" stroke="${isCurrent?"#e08b28":"#29453e"}" stroke-width="${isCurrent?4:1.4}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${ids.length>80?8:11}" font-weight="700" fill="${slot?"#fff":"#14302b"}">${esc(id)}</text></g>`;
+ }
+ $("graph").innerHTML=svg;
+}
+function renderStudent(){
+ if(!result)return;
+ const s=result.students.find(x=>x.student_id===$("studentSelect").value);
+ $("studentTable").innerHTML="<tr><th>Ca thi</th><th>Mã môn</th><th>Tên môn</th></tr>"+(s?s.exams:[]).map(e=>`<tr><td>${e.slot}</td><td>${esc(e.id)}</td><td>${esc(e.name)}</td></tr>`).join("");
+}
+$("prevBtn").onclick=()=>renderTrace(Math.max(0,+$("stepRange").value-1));
+$("nextBtn").onclick=()=>renderTrace(Math.min(result?.trace.length||0,+$("stepRange").value+1));
+$("stepRange").oninput=()=>renderTrace(+$("stepRange").value);
+</script>
+</body>
+</html>

@@ -1,0 +1,1181 @@
+{
+  "courses": [
+    {
+      "id": "MH001",
+      "name": "Học phần 001"
+    },
+    {
+      "id": "MH002",
+      "name": "Học phần 002"
+    },
+    {
+      "id": "MH003",
+      "name": "Học phần 003"
+    },
+    {
+      "id": "MH004",
+      "name": "Học phần 004"
+    },
+    {
+      "id": "MH005",
+      "name": "Học phần 005"
+    },
+    {
+      "id": "MH006",
+      "name": "Học phần 006"
+    },
+    {
+      "id": "MH007",
+      "name": "Học phần 007"
+    },
+    {
+      "id": "MH008",
+      "name": "Học phần 008"
+    },
+    {
+      "id": "MH009",
+      "name": "Học phần 009"
+    },
+    {
+      "id": "MH010",
+      "name": "Học phần 010"
+    },
+    {
+      "id": "MH011",
+      "name": "Học phần 011"
+    },
+    {
+      "id": "MH012",
+      "name": "Học phần 012"
+    },
+    {
+      "id": "MH013",
+      "name": "Học phần 013"
+    },
+    {
+      "id": "MH014",
+      "name": "Học phần 014"
+    },
+    {
+      "id": "MH015",
+      "name": "Học phần 015"
+    },
+    {
+      "id": "MH016",
+      "name": "Học phần 016"
+    },
+    {
+      "id": "MH017",
+      "name": "Học phần 017"
+    },
+    {
+      "id": "MH018",
+      "name": "Học phần 018"
+    },
+    {
+      "id": "MH019",
+      "name": "Học phần 019"
+    },
+    {
+      "id": "MH020",
+      "name": "Học phần 020"
+    },
+    {
+      "id": "MH021",
+      "name": "Học phần 021"
+    },
+    {
+      "id": "MH022",
+      "name": "Học phần 022"
+    },
+    {
+      "id": "MH023",
+      "name": "Học phần 023"
+    },
+    {
+      "id": "MH024",
+      "name": "Học phần 024"
+    },
+    {
+      "id": "MH025",
+      "name": "Học phần 025"
+    }
+  ],
+  "students": [
+    {
+      "student_id": "SV0001",
+      "enrolled_courses": [
+        "MH003",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0002",
+      "enrolled_courses": [
+        "MH003",
+        "MH005",
+        "MH008",
+        "MH018",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0003",
+      "enrolled_courses": [
+        "MH007",
+        "MH009"
+      ]
+    },
+    {
+      "student_id": "SV0004",
+      "enrolled_courses": [
+        "MH004",
+        "MH005",
+        "MH007",
+        "MH017",
+        "MH020",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0005",
+      "enrolled_courses": [
+        "MH001",
+        "MH009",
+        "MH013",
+        "MH017",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0006",
+      "enrolled_courses": [
+        "MH003",
+        "MH006",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0007",
+      "enrolled_courses": [
+        "MH006",
+        "MH014",
+        "MH017",
+        "MH019",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0008",
+      "enrolled_courses": [
+        "MH008",
+        "MH017",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0009",
+      "enrolled_courses": [
+        "MH001",
+        "MH002",
+        "MH008",
+        "MH010",
+        "MH019",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0010",
+      "enrolled_courses": [
+        "MH003",
+        "MH008",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0011",
+      "enrolled_courses": [
+        "MH005",
+        "MH020",
+        "MH021",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0012",
+      "enrolled_courses": [
+        "MH003",
+        "MH004",
+        "MH005",
+        "MH016"
+      ]
+    },
+    {
+      "student_id": "SV0013",
+      "enrolled_courses": [
+        "MH009",
+        "MH010",
+        "MH012",
+        "MH021",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0014",
+      "enrolled_courses": [
+        "MH020",
+        "MH023",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0015",
+      "enrolled_courses": [
+        "MH013",
+        "MH014",
+        "MH018",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0016",
+      "enrolled_courses": [
+        "MH006",
+        "MH014",
+        "MH016",
+        "MH020",
+        "MH022",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0017",
+      "enrolled_courses": [
+        "MH002",
+        "MH003",
+        "MH004",
+        "MH018",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0018",
+      "enrolled_courses": [
+        "MH003",
+        "MH009",
+        "MH018",
+        "MH020",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0019",
+      "enrolled_courses": [
+        "MH018",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0020",
+      "enrolled_courses": [
+        "MH002",
+        "MH005",
+        "MH007",
+        "MH014",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0021",
+      "enrolled_courses": [
+        "MH002",
+        "MH003",
+        "MH008",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0022",
+      "enrolled_courses": [
+        "MH008",
+        "MH009",
+        "MH010",
+        "MH012",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0023",
+      "enrolled_courses": [
+        "MH017",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0024",
+      "enrolled_courses": [
+        "MH001",
+        "MH017",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0025",
+      "enrolled_courses": [
+        "MH004",
+        "MH009",
+        "MH020"
+      ]
+    },
+    {
+      "student_id": "SV0026",
+      "enrolled_courses": [
+        "MH002",
+        "MH004",
+        "MH006",
+        "MH007",
+        "MH019",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0027",
+      "enrolled_courses": [
+        "MH013",
+        "MH014"
+      ]
+    },
+    {
+      "student_id": "SV0028",
+      "enrolled_courses": [
+        "MH003",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0029",
+      "enrolled_courses": [
+        "MH007",
+        "MH012"
+      ]
+    },
+    {
+      "student_id": "SV0030",
+      "enrolled_courses": [
+        "MH005",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0031",
+      "enrolled_courses": [
+        "MH007",
+        "MH009",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0032",
+      "enrolled_courses": [
+        "MH013",
+        "MH014",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0033",
+      "enrolled_courses": [
+        "MH001",
+        "MH007",
+        "MH008",
+        "MH012",
+        "MH017",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0034",
+      "enrolled_courses": [
+        "MH009",
+        "MH012",
+        "MH015",
+        "MH017",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0035",
+      "enrolled_courses": [
+        "MH002",
+        "MH005",
+        "MH008",
+        "MH010",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0036",
+      "enrolled_courses": [
+        "MH002",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0037",
+      "enrolled_courses": [
+        "MH003",
+        "MH004"
+      ]
+    },
+    {
+      "student_id": "SV0038",
+      "enrolled_courses": [
+        "MH015",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0039",
+      "enrolled_courses": [
+        "MH003",
+        "MH009",
+        "MH013",
+        "MH022",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0040",
+      "enrolled_courses": [
+        "MH005",
+        "MH008",
+        "MH016",
+        "MH018",
+        "MH020"
+      ]
+    },
+    {
+      "student_id": "SV0041",
+      "enrolled_courses": [
+        "MH017",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0042",
+      "enrolled_courses": [
+        "MH003",
+        "MH006"
+      ]
+    },
+    {
+      "student_id": "SV0043",
+      "enrolled_courses": [
+        "MH001",
+        "MH006",
+        "MH010",
+        "MH011",
+        "MH020",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0044",
+      "enrolled_courses": [
+        "MH002",
+        "MH011",
+        "MH018",
+        "MH019",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0045",
+      "enrolled_courses": [
+        "MH005",
+        "MH009",
+        "MH015",
+        "MH016",
+        "MH020"
+      ]
+    },
+    {
+      "student_id": "SV0046",
+      "enrolled_courses": [
+        "MH002",
+        "MH017",
+        "MH018",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0047",
+      "enrolled_courses": [
+        "MH003",
+        "MH006",
+        "MH007",
+        "MH011",
+        "MH014",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0048",
+      "enrolled_courses": [
+        "MH004",
+        "MH006",
+        "MH011",
+        "MH014"
+      ]
+    },
+    {
+      "student_id": "SV0049",
+      "enrolled_courses": [
+        "MH005",
+        "MH009",
+        "MH012",
+        "MH016",
+        "MH022",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0050",
+      "enrolled_courses": [
+        "MH006",
+        "MH009",
+        "MH010",
+        "MH011",
+        "MH019",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0051",
+      "enrolled_courses": [
+        "MH004",
+        "MH016",
+        "MH019",
+        "MH020",
+        "MH021",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0052",
+      "enrolled_courses": [
+        "MH004",
+        "MH011",
+        "MH015"
+      ]
+    },
+    {
+      "student_id": "SV0053",
+      "enrolled_courses": [
+        "MH004",
+        "MH008"
+      ]
+    },
+    {
+      "student_id": "SV0054",
+      "enrolled_courses": [
+        "MH007",
+        "MH008",
+        "MH013",
+        "MH015",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0055",
+      "enrolled_courses": [
+        "MH011",
+        "MH012",
+        "MH013",
+        "MH020",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0056",
+      "enrolled_courses": [
+        "MH002",
+        "MH006",
+        "MH010",
+        "MH016",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0057",
+      "enrolled_courses": [
+        "MH011",
+        "MH016"
+      ]
+    },
+    {
+      "student_id": "SV0058",
+      "enrolled_courses": [
+        "MH011",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0059",
+      "enrolled_courses": [
+        "MH001",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0060",
+      "enrolled_courses": [
+        "MH003",
+        "MH005",
+        "MH011",
+        "MH017",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0061",
+      "enrolled_courses": [
+        "MH005",
+        "MH018",
+        "MH019",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0062",
+      "enrolled_courses": [
+        "MH001",
+        "MH006",
+        "MH019",
+        "MH022",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0063",
+      "enrolled_courses": [
+        "MH003",
+        "MH009",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0064",
+      "enrolled_courses": [
+        "MH010",
+        "MH011",
+        "MH013",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0065",
+      "enrolled_courses": [
+        "MH003",
+        "MH008",
+        "MH014",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0066",
+      "enrolled_courses": [
+        "MH001",
+        "MH020",
+        "MH022",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0067",
+      "enrolled_courses": [
+        "MH009",
+        "MH012",
+        "MH013",
+        "MH016",
+        "MH018"
+      ]
+    },
+    {
+      "student_id": "SV0068",
+      "enrolled_courses": [
+        "MH007",
+        "MH008",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0069",
+      "enrolled_courses": [
+        "MH006",
+        "MH011"
+      ]
+    },
+    {
+      "student_id": "SV0070",
+      "enrolled_courses": [
+        "MH001",
+        "MH008",
+        "MH019",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0071",
+      "enrolled_courses": [
+        "MH002",
+        "MH017",
+        "MH019",
+        "MH020",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0072",
+      "enrolled_courses": [
+        "MH007",
+        "MH016",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0073",
+      "enrolled_courses": [
+        "MH010",
+        "MH014",
+        "MH017",
+        "MH019",
+        "MH023",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0074",
+      "enrolled_courses": [
+        "MH001",
+        "MH004",
+        "MH008",
+        "MH010",
+        "MH011",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0075",
+      "enrolled_courses": [
+        "MH001",
+        "MH003",
+        "MH008",
+        "MH011",
+        "MH017",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0076",
+      "enrolled_courses": [
+        "MH003",
+        "MH006",
+        "MH008",
+        "MH018",
+        "MH019",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0077",
+      "enrolled_courses": [
+        "MH001",
+        "MH003",
+        "MH012",
+        "MH020",
+        "MH021",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0078",
+      "enrolled_courses": [
+        "MH004",
+        "MH007",
+        "MH012",
+        "MH017",
+        "MH018",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0079",
+      "enrolled_courses": [
+        "MH005",
+        "MH007",
+        "MH011",
+        "MH015",
+        "MH019",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0080",
+      "enrolled_courses": [
+        "MH008",
+        "MH011",
+        "MH012"
+      ]
+    },
+    {
+      "student_id": "SV0081",
+      "enrolled_courses": [
+        "MH004",
+        "MH017",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0082",
+      "enrolled_courses": [
+        "MH002",
+        "MH006"
+      ]
+    },
+    {
+      "student_id": "SV0083",
+      "enrolled_courses": [
+        "MH004",
+        "MH007"
+      ]
+    },
+    {
+      "student_id": "SV0084",
+      "enrolled_courses": [
+        "MH002",
+        "MH009",
+        "MH010",
+        "MH016",
+        "MH018",
+        "MH021"
+      ]
+    },
+    {
+      "student_id": "SV0085",
+      "enrolled_courses": [
+        "MH009",
+        "MH014",
+        "MH016"
+      ]
+    },
+    {
+      "student_id": "SV0086",
+      "enrolled_courses": [
+        "MH008",
+        "MH009",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0087",
+      "enrolled_courses": [
+        "MH001",
+        "MH011",
+        "MH018",
+        "MH019",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0088",
+      "enrolled_courses": [
+        "MH003",
+        "MH011",
+        "MH021",
+        "MH023",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0089",
+      "enrolled_courses": [
+        "MH001",
+        "MH005",
+        "MH007"
+      ]
+    },
+    {
+      "student_id": "SV0090",
+      "enrolled_courses": [
+        "MH017",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0091",
+      "enrolled_courses": [
+        "MH005",
+        "MH016"
+      ]
+    },
+    {
+      "student_id": "SV0092",
+      "enrolled_courses": [
+        "MH017",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0093",
+      "enrolled_courses": [
+        "MH001",
+        "MH006",
+        "MH010",
+        "MH018",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0094",
+      "enrolled_courses": [
+        "MH002",
+        "MH008",
+        "MH019",
+        "MH022",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0095",
+      "enrolled_courses": [
+        "MH002",
+        "MH003",
+        "MH011",
+        "MH012",
+        "MH020",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0096",
+      "enrolled_courses": [
+        "MH003",
+        "MH005",
+        "MH008",
+        "MH013"
+      ]
+    },
+    {
+      "student_id": "SV0097",
+      "enrolled_courses": [
+        "MH004",
+        "MH010",
+        "MH016",
+        "MH018",
+        "MH022",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0098",
+      "enrolled_courses": [
+        "MH015",
+        "MH017",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0099",
+      "enrolled_courses": [
+        "MH007",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0100",
+      "enrolled_courses": [
+        "MH010",
+        "MH017",
+        "MH018",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0101",
+      "enrolled_courses": [
+        "MH001",
+        "MH004",
+        "MH015"
+      ]
+    },
+    {
+      "student_id": "SV0102",
+      "enrolled_courses": [
+        "MH019",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0103",
+      "enrolled_courses": [
+        "MH005",
+        "MH012",
+        "MH020"
+      ]
+    },
+    {
+      "student_id": "SV0104",
+      "enrolled_courses": [
+        "MH003",
+        "MH006",
+        "MH007"
+      ]
+    },
+    {
+      "student_id": "SV0105",
+      "enrolled_courses": [
+        "MH010",
+        "MH014",
+        "MH018"
+      ]
+    },
+    {
+      "student_id": "SV0106",
+      "enrolled_courses": [
+        "MH001",
+        "MH011",
+        "MH016",
+        "MH017"
+      ]
+    },
+    {
+      "student_id": "SV0107",
+      "enrolled_courses": [
+        "MH005",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0108",
+      "enrolled_courses": [
+        "MH001",
+        "MH006",
+        "MH015",
+        "MH017",
+        "MH019",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0109",
+      "enrolled_courses": [
+        "MH005",
+        "MH006",
+        "MH014",
+        "MH021",
+        "MH022",
+        "MH024"
+      ]
+    },
+    {
+      "student_id": "SV0110",
+      "enrolled_courses": [
+        "MH004",
+        "MH005",
+        "MH007",
+        "MH009",
+        "MH018"
+      ]
+    },
+    {
+      "student_id": "SV0111",
+      "enrolled_courses": [
+        "MH003",
+        "MH005",
+        "MH009",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0112",
+      "enrolled_courses": [
+        "MH007",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0113",
+      "enrolled_courses": [
+        "MH001",
+        "MH004",
+        "MH006",
+        "MH022",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0114",
+      "enrolled_courses": [
+        "MH006",
+        "MH014",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0115",
+      "enrolled_courses": [
+        "MH008",
+        "MH012",
+        "MH017"
+      ]
+    },
+    {
+      "student_id": "SV0116",
+      "enrolled_courses": [
+        "MH004",
+        "MH005",
+        "MH009",
+        "MH013",
+        "MH016",
+        "MH023"
+      ]
+    },
+    {
+      "student_id": "SV0117",
+      "enrolled_courses": [
+        "MH016",
+        "MH019",
+        "MH022"
+      ]
+    },
+    {
+      "student_id": "SV0118",
+      "enrolled_courses": [
+        "MH004",
+        "MH008",
+        "MH010",
+        "MH013",
+        "MH017",
+        "MH019"
+      ]
+    },
+    {
+      "student_id": "SV0119",
+      "enrolled_courses": [
+        "MH002",
+        "MH008",
+        "MH011",
+        "MH014",
+        "MH025"
+      ]
+    },
+    {
+      "student_id": "SV0120",
+      "enrolled_courses": [
+        "MH005",
+        "MH023"
+      ]
+    }
+  ]
+}

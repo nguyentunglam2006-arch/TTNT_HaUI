@@ -1,0 +1,111 @@
+{
+  "courses": [
+    {
+      "id": "MH01",
+      "name": "Toán cao cấp"
+    },
+    {
+      "id": "MH02",
+      "name": "Lập trình Python"
+    },
+    {
+      "id": "MH03",
+      "name": "Cơ sở dữ liệu"
+    },
+    {
+      "id": "MH04",
+      "name": "Tiếng Anh"
+    },
+    {
+      "id": "MH05",
+      "name": "Trí tuệ nhân tạo"
+    },
+    {
+      "id": "MH06",
+      "name": "Mạng máy tính"
+    },
+    {
+      "id": "MH07",
+      "name": "Xác suất thống kê"
+    },
+    {
+      "id": "MH08",
+      "name": "Hệ điều hành"
+    }
+  ],
+  "students": [
+    {
+      "student_id": "SV01",
+      "enrolled_courses": [
+        "MH03",
+        "MH06"
+      ]
+    },
+    {
+      "student_id": "SV02",
+      "enrolled_courses": [
+        "MH03",
+        "MH07"
+      ]
+    },
+    {
+      "student_id": "SV03",
+      "enrolled_courses": [
+        "MH01",
+        "MH03",
+        "MH05"
+      ]
+    },
+    {
+      "student_id": "SV04",
+      "enrolled_courses": [
+        "MH02",
+        "MH03"
+      ]
+    },
+    {
+      "student_id": "SV05",
+      "enrolled_courses": [
+        "MH01",
+        "MH04",
+        "MH06"
+      ]
+    },
+    {
+      "student_id": "SV06",
+      "enrolled_courses": [
+        "MH06",
+        "MH08"
+      ]
+    },
+    {
+      "student_id": "SV07",
+      "enrolled_courses": [
+        "MH02",
+        "MH03"
+      ]
+    },
+    {
+      "student_id": "SV08",
+      "enrolled_courses": [
+        "MH01",
+        "MH08"
+      ]
+    },
+    {
+      "student_id": "SV09",
+      "enrolled_courses": [
+        "MH02",
+        "MH07"
+      ]
+    },
+    {
+      "student_id": "SV10",
+      "enrolled_courses": [
+        "MH06",
+        "MH07",
+        "MH08"
+      ]
+    }
+  ]
+}
