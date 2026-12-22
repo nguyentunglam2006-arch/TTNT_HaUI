@@ -2,7 +2,14 @@ import json
 import time
 from collections import defaultdict
 
-
+"""
+Các bước thực hiện:
+    Bước 1: Đọc dữ liệu từ file JSON.
+    Bước 2: Lấy danh sách mã môn và tên môn thi.
+    Bước 3: Lấy danh sách môn thi sinh viên đăng ký.
+    Bước 4: Loại bỏ mã môn không hợp lệ và bị trùng.
+    Bước 5: Trả về danh sách môn thi và đăng ký.
+"""
 def load_data(file_path):
     """Đọc danh sách môn thi và đăng ký của sinh viên từ file JSON."""
     with open(file_path, "r", encoding="utf-8") as f:
@@ -27,7 +34,13 @@ def load_data(file_path):
 
     return courses, dict(registrations)
 
-
+"""
+Các bước thực hiện:
+    Bước 1: Khởi tạo các đỉnh tương ứng với môn thi.
+    Bước 2: Duyệt danh sách môn thi của từng sinh viên.
+    Bước 3: Tạo cạnh giữa hai môn có sinh viên đăng ký chung.
+    Bước 4: Trả về đồ thị xung đột và số cạnh.
+"""
 def build_conflict_graph(courses, registrations):
     """Xây dựng đồ thị xung đột từ danh sách môn thi và đăng ký sinh viên."""
     adj = {cid: set() for cid in courses}
@@ -45,7 +58,16 @@ def build_conflict_graph(courses, registrations):
 
     return adj, edge_count
 
-
+"""
+Các bước thực hiện:
+    Bước 1: Khởi tạo bậc và độ bão hòa của các đỉnh.
+    Bước 2: Chọn đỉnh chưa tô màu có độ bão hòa lớn nhất.
+    Bước 3: Nếu bằng nhau, ưu tiên đỉnh có bậc lớn hơn.
+    Bước 4: Gán màu nhỏ nhất chưa được sử dụng ở các đỉnh kề.
+    Bước 5: Cập nhật độ bão hòa của các đỉnh liên quan.
+    Bước 6: Lặp lại đến khi tất cả đỉnh được tô màu.
+    Bước 7: Trả về lịch thi.
+"""
 def dsatur(courses, adj):
     """Thuật toán tô màu đồ thị kết hợp heuristic DSATUR (ca thi bắt đầu từ 1)."""
     schedule = {}
@@ -86,7 +108,13 @@ def dsatur(courses, adj):
 
     return schedule
 
-
+"""
+Các bước thực hiện:
+    Bước 1: Kiểm tra tất cả môn thi đã được gán ca hợp lệ.
+    Bước 2: Kiểm tra các môn có xung đột không trùng ca.
+    Bước 3: Kiểm tra trực tiếp lịch thi của từng sinh viên.
+    Bước 4: Trả về kết quả hợp lệ và danh sách lỗi.
+"""
 def validate_schedule(courses, adj, registrations, schedule):
     """Kiểm tra 3 nhóm ràng buộc hợp lệ của kết quả xếp lịch thi."""
     errors = []
@@ -116,7 +144,13 @@ def validate_schedule(courses, adj, registrations, schedule):
 
     return len(errors) == 0, errors
 
-
+"""
+Các bước thực hiện:
+    Bước 1: Nhóm các môn thi theo từng ca.
+    Bước 2: Thống kê số ca, số môn, số sinh viên và số cạnh.
+    Bước 3: Sắp xếp và hiển thị danh sách môn theo từng ca.
+    Bước 4: In kết quả lịch thi ra màn hình.
+"""
 def print_schedule(courses, adj, registrations, schedule, algorithm_name="DSATUR"):
     """Tổng hợp và in bảng phân bổ lịch thi theo từng ca thi."""
     slots = defaultdict(list)
@@ -135,7 +169,14 @@ def print_schedule(courses, adj, registrations, schedule, algorithm_name="DSATUR
             print(f"  - {cid}: {courses[cid]}")
     print("\n" + "=" * 70)
 
-
+"""
+Các bước thực hiện:
+    Bước 1: Đọc dữ liệu đầu vào.
+    Bước 2: Xây dựng đồ thị xung đột.
+    Bước 3: Chạy thuật toán DSATUR và đo thời gian.
+    Bước 4: Kiểm tra tính hợp lệ của lịch thi.
+    Bước 5: In lịch thi và thông báo kết quả.
+"""
 def main(data_file="exam_data.json"):
     """Hàm điều phối chính (main pipeline) của hệ thống xếp lịch thi."""
     courses, registrations = load_data(data_file)
